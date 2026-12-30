@@ -93,7 +93,7 @@ const EN={
 "200 din, uz društvo za stolom": "200 RSD, with friends at the table",
 "150 din, prije nego krenete kući": "150 RSD, before you head home",
 "Nazad na vrh": "Back to top",
-"© 2026 VaVaZu. Sva prava zadržana.": "© 2026 VaVaZu. All rights reserved.",
+"Sva prava zadržana.": "All rights reserved.",
 "Izradio Ahmet Nisic": "Made by Ahmet Nisic",
 "Kontakt za izradu sajta:": "Need a website? Call:",
 "Pristavljamo kafu,": "Brewing coffee,",
