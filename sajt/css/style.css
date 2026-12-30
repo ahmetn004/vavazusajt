@@ -85,7 +85,7 @@ h1{font-size:clamp(54px,10.4vw,176px);line-height:.88;letter-spacing:-.035em}
 #neon .t{padding:90px 0 90px var(--pad);display:grid;gap:24px;position:relative;z-index:2}#neon .t p{max-width:440px;font-size:19px}
 #neon .s{align-self:stretch;position:relative;min-height:100vh}
 #neon .s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;-webkit-mask:linear-gradient(to right,#0000,#000 26%);mask:linear-gradient(to right,#0000,#000 26%)}
-@media(max-width:860px){#neon{grid-template-columns:minmax(0,1fr);min-height:0}#neon .s{min-height:0;aspect-ratio:860/965;order:-1}#neon .s img{-webkit-mask:linear-gradient(to top,#0000,#000 9%);mask:linear-gradient(to top,#0000,#000 9%)}#neon .t{padding:22px var(--pad) 84px}}
+@media(max-width:860px){#neon{grid-template-columns:minmax(0,1fr);min-height:0}#neon .s{min-height:0;order:-1}#neon .s img{position:static;display:block;height:auto;-webkit-mask:linear-gradient(to top,#0000,#000 9%);mask:linear-gradient(to top,#0000,#000 9%)}#neon .t{padding:22px var(--pad) 84px}}
 
 #dan{min-height:100vh;min-height:100svh;display:grid;align-items:end;--n:0;background:#120805}
 #dan .baza{object-position:62% 50%;filter:brightness(calc(1.1 - var(--n)*.6))}
