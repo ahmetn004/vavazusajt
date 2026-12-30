@@ -56,8 +56,6 @@ const EN={
 "Kako doći": "Getting here",
 "Muse Ćazima Ćatića 6, Sjenica. Kod parka sa fontanom.": "Muse Ćazima Ćatića 6, Sjenica. By the park with the fountain.",
 "Otvori na mapi": "Open in Maps",
-"Kontakt": "Contact",
-"Telefon": "Phone",
 "Sada otvoreno": "Open now",
 "Sada zatvoreno": "Closed now",
 "Još jedna kafa?": "One more coffee?",
