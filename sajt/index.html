@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>VaVaZu Sjenica</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VaVaZu, kafić u Sjenici od 1981. Kafa, cijeđeni sokovi i kolači, svaki dan od 08:00 do 24:00.">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/luster.webp" media="(max-width:860px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-latin.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#23110a">
+<meta property="og:title" content="VaVaZu, kafić u Sjenici od 1981.">
+<meta property="og:description" content="Kafa, cijeđeni sokovi i kolači, svaki dan od 08:00 do 24:00.">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<div id="load" aria-hidden="true">
+  <div class="row disp"><div id="L"><span><b>Va</b></span><span><b>Va</b></span></div><div id="gap"></div><div id="R"><span><b>Zu</b></span></div></div>
+  <picture><source media="(max-width:860px)" srcset="img/luster.webp"><img src="img/hero.webp" alt=""></picture>
+  <small id="pct">Pristavljamo kafu, 0%</small>
+</div>
+
+<nav id="nav" aria-label="Glavna navigacija">
+  <a class="logo disp" href="#vrh">VaVaZu</a>
+  <div class="lijevo"><a href="#ime">Ime</a><a href="#istorijat">Istorijat</a><a href="#stipendije">Stipendije</a><a href="#dolazak">Dolazak</a><a href="#pice">Piće</a></div>
+  <div class="desno"><button id="jez" type="button"><span class="bs">BS</span><span class="en">EN</span></button><a class="btn" href="/menu/">Otvori meni</a></div>
+  <button id="mbtn" type="button" aria-label="Navigacija" aria-expanded="false" aria-controls="mm"><i></i><i></i></button>
+</nav>
+<div id="mm" role="dialog" aria-label="Navigacija">
+  <a class="disp" href="#ime">Ime</a><a class="disp" href="#istorijat">Istorijat</a><a class="disp" href="#stipendije">Stipendije</a><a class="disp" href="#dolazak">Dolazak</a><a class="disp" href="#pice">Piće</a>
+  <div class="b"><a class="btn" href="tel:+38120741222">020 741 222</a><a class="btn line" href="https://www.instagram.com/vavazu1981/">Instagram</a></div>
+</div>
+
+<main>
+<section id="vrh">
+  <div class="pic"><picture><source media="(max-width:860px)" srcset="img/luster.webp"><img src="img/hero.webp" width="2400" height="1592" alt="Sala kafića VaVaZu: šank, lusteri, crvene kožne stolice i neonski natpis na zidu"></picture></div>
+  <div class="in">
+    <h1>Kafa u Sjenici od 1981.</h1>
+    <div><p>Muse Ćazima Ćatića 6, u centru grada. Otvoreno svaki dan od 08:00 do 24:00.</p>
+    <div class="b"><a class="btn" href="/menu/">Pogledaj meni</a><a class="btn line" href="#dolazak">Kako do nas</a></div></div>
+  </div>
+</section>
+
+<section id="ime"><div class="in">
+  <div class="n disp" role="img" aria-label="Vahid, Valida, Zuhra">
+    <div aria-hidden="true"><b>Va</b><s>h</s><s>i</s><s>d</s></div>
+    <div aria-hidden="true"><b>Va</b><s>l</s><s>i</s><s>d</s><s>a</s></div>
+    <div aria-hidden="true"><b>Zu</b><s>h</s><s>r</s><s>a</s></div>
+  </div>
+  <div class="t"><h2 class="disp">Troje djece, jedno ime</h2>
+  <p>Kafić se prvo zvao „Baćo“, po nadimku osnivača Ilijaza Tahirovića. Krajem devedesetih dobio je ime po njegovoj djeci: Vahid, Valida i Zuhra.</p>
+  <p>Mnogi ga znaju i kao „Kod Baća“.</p></div>
+</div></section>
+
+<section id="neon">
+  <div class="t"><h2 data-r>Slatko je ne raditi ništa.</h2><p data-f>Naruči još jednu kafu, ostavi telefon i ostani koliko hoćeš. Ovdje te niko ne požuruje.</p></div>
+  <div class="s"><img loading="lazy" decoding="async" src="img/neon.webp" width="860" height="965" alt="Neonski natpis „Dolce far niente by VaVaZu 1981“"></div>
+</section>
+
+<section id="dan" class="prozor">
+  <img class="fix baza" src="img/sala.webp" alt="" loading="lazy" decoding="async">
+  <canvas class="fix" id="platno" aria-hidden="true"></canvas>
+  <div class="noc"></div><div class="mjesto" id="mjesto"></div>
+  <div class="in">
+    <h2 data-r>U koliko sati dolaziš?</h2>
+    <output id="pred" for="sat"><strong>Turska kafa</strong><span>120 din</span></output>
+    <div class="r"><label for="sat"><span>Povuci krug ili dodirni lampu</span><span id="satT">08:00</span></label>
+    <input id="sat" type="range" min="8" max="24" step="0.05" value="8"></div>
+  </div>
+</section>
+
+<section id="istorijat" data-nav="dark"><div id="traka">
+  <div><h2 data-r>Istorijat, od „Baća“ do VaVaZu</h2><div class="x"><p>Baćo je u novinama pročitao da fudbaler Velimir Zajec otvara kafić. Otišao je u Sarajevo da vidi kako takvo mjesto izgleda, pa napravio svoje. Kaže da je to bio prvi kafić u Srbiji.</p></div></div>
+  <div><div class="g disp">1936</div><div class="x"><h3>Prvo je bila fotografija</h3><p>Baćin otac Osman Tahirović počinje da radi u Sjenici. Ima prvu fotografsku i časovničarsku radnju u Sandžaku.</p></div></div>
+  <div><div class="g disp">1981</div><div class="x"><h3>Mikrofon od pola osam do pola osam</h3><p>Otvoreno 6. jula, sa dozerom, ledomatom i frižiderom iz Italije. Halid Bešlić, tada nepoznat, uzeo je mikrofon u 19.30 i pjevao do 7.30 ujutro.</p></div></div>
+  <div><div class="g s disp">Priče sa šanka</div><div class="x dva" style="max-width:none"><div><h3>„Na struju“</h3><p>Novinarka je tražila teletinu na žaru. Konobar je rekao da ima samo na struju, jer je roštilj bio električni. Televizijska ekipa ostala je do jutra.</p></div><div><h3>Pica kod Baća</h3><p>Gosti iz Italije hvalili su picu i nisu vjerovali da se u Sjenici kuva pasta.</p></div></div></div>
+  <div class="foto okvir"><picture><source media="(max-width:860px)" srcset="img/nagrada-m.webp"><img loading="lazy" decoding="async" src="img/nagrada.webp" width="1600" height="990" alt="Tabla: Nagrada, najbolji restoran u Jugoslaviji 1990. godine"></picture><div class="k"><div class="g disp">1990</div><div class="x"><h3>Najbolji restoran u Jugoslaviji</h3><p>List „As“ u akciji „As bira asove“ proglasio je Snack bar „Baćo“ najboljim. Svečanost je održana baš u ovom prostoru, a tabla i danas stoji na zidu.</p></div></div></div>
+  <div><div class="g disp">1998</div><div class="x"><h3>Novo ime na vratima</h3><p>Krajem devedesetih „Baćo“ postaje VaVaZu. Radnja je u registru od 1. decembra 1998.</p></div></div>
+  <div><div class="g disp">2011</div><div class="x"><h3>Festival za trideset godina</h3><p>Prvi VaVaZu festival otvorio je Dženan Lončarević. Na završnoj večeri 28. jula pjevao je opet Halid Bešlić.</p></div></div>
+  <div class="foto preko"><picture><source media="(max-width:860px)" srcset="img/fontana-m.webp"><img loading="lazy" decoding="async" src="img/fontana.webp" width="1400" height="1050" alt="Fontana i klupe ispred kafića VaVaZu"></picture><div class="k"><div class="g disp">2012</div><div class="x"><h3>Park poklonjen gradu</h3><p>Baćo o svom trošku uređuje oko 1.000 m² zapuštenog zemljišta ispred kafića, sa cvijećem, fontanom i dječijim igralištem.</p></div></div></div>
+  <div><div class="g disp">2022</div><div class="x"><h3>Petnaest stipendista</h3><p>Broj stipendija raste iz godine u godinu. Te zime kafić ih dodjeljuje petnaest, učenicima i studentima.</p></div></div>
+  <div class="foto sira"><picture><source media="(max-width:860px)" srcset="img/sala26-m.webp"><img loading="lazy" decoding="async" src="img/sala26.webp" style="object-position:58% 50%" width="1560" height="1000" alt="Renovirana sala: kristalni luster, maslina i kožne stolice"></picture><div class="k"><div class="g disp">2026</div><div class="x"><h3>Četrdeset pet godina i novo ruho</h3><p>Od 13. septembra vrata su bila zatvorena zbog renoviranja. Ovako sala izgleda danas.</p></div></div></div>
+</div></section>
+
+<section id="citat" class="prozor"><div class="kadar">
+  <picture><source media="(max-width:860px)" srcset="img/fasada-m.webp"><img loading="lazy" decoding="async" class="fix" src="img/fasada.webp" alt="Osvijetljena fasada kafića VaVaZu noću, sa natpisom VaVaZu club lounge 1981"></picture><div class="tama"></div>
+  <blockquote><p class="disp" id="q">„Ja nikada nisam bio u Sjenici, ja sam bio samo u VaVaZuu.“</p>
+  <footer>Grujica Spasović, bivši glavni urednik lista Danas, na festivalu 2011.</footer></blockquote>
+</div></section>
+
+<section id="stipendije">
+  <div class="t"><h2 data-r>Stipendije za učenike i studente.</h2>
+  <p data-f>VaVaZu ih dodjeljuje svake godine. Uslovi i prijava izlaze na Instagramu.</p>
+  <a class="btn" href="https://www.instagram.com/vavazu1981/" data-f>Prati konkurs na Instagramu</a></div>
+  <div class="tabla"><div class="ploha">
+    <h3>Prednost imaju učenici i studenti</h3>
+    <svg class="crta" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7C60 2 120 9 180 5s90-1 118 2"/></svg>
+    <ul><li><svg viewBox="0 0 33 28" aria-hidden="true"><path pathLength="1" d="M4 15c3 2 5 5 7 9C15 15 21 8 29 3"/></svg><span>bez jednog ili oba roditelja</span></li><li><svg viewBox="0 0 33 28" aria-hidden="true"><path pathLength="1" d="M3 14c4 2 6 6 8 10C14 14 20 7 30 4"/></svg><span>kojima treba socijalna ili druga pomoć</span></li><li><svg viewBox="0 0 33 28" aria-hidden="true"><path pathLength="1" d="M4 16c3 1 5 4 7 8C14 16 22 7 28 3"/></svg><span>čiji roditelji nisu zaposleni</span></li><li><svg viewBox="0 0 33 28" aria-hidden="true"><path pathLength="1" d="M3 15c3 2 6 5 8 9C16 14 21 9 30 3"/></svg><span>sa dobrim ocjenama</span></li></ul>
+    <div class="dno"><b class="disp">VaVaZu</b><svg class="crtez" viewBox="0 0 150 140" aria-hidden="true"><path pathLength="1" d="M28 66c1 30 8 50 24 54 12 3 26 2 35-3 13-8 17-28 18-52"/><path pathLength="1" d="M27 66c20 7 58 7 79-1-18-7-60-8-79 1"/><path pathLength="1" d="M104 74c17-5 27 3 23 15-3 10-14 15-26 12"/><path pathLength="1" d="M14 126c30 9 78 9 108-1"/><path pathLength="1" d="M20 33 67 14l48 17-47 20z"/><path pathLength="1" d="M41 42c0 6 0 10 1 14 14 7 38 7 51-1 1-5 1-9 0-14"/><path pathLength="1" d="M67 32c14 2 28 5 41 8 1 6 0 11 1 17M105 58l4-2 4 3"/></svg></div>
+  </div><i class="polica" aria-hidden="true"></i></div>
+</section>
+
+<section id="dolazak" data-nav="dark">
+  <div class="d"><h2 data-r>Tvoj sto te čeka.</h2>
+  <div id="info">
+    <div data-f><h3>Radno vrijeme</h3><p>Svaki dan od 08:00 do 24:00.</p><p id="stat"></p></div>
+    <div data-f><h3>Kontakt</h3><ul class="veze"><li><a href="tel:+38120741222"><span>Telefon</span><b>020 741 222</b></a></li><li><a href="https://www.instagram.com/vavazu1981/"><span>Instagram</span><b>vavazu1981</b></a></li><li><a href="https://www.facebook.com/vavazu.clublounge"><span>Facebook</span><b>vavazu.clublounge</b></a></li></ul></div>
+    <div class="put" data-f><h3>Kako doći</h3><p>Muse Ćazima Ćatića 6, Sjenica. Kod parka sa fontanom.</p>
+      <div class="mapa"><div class="ploca"><div class="list" id="mapa"></div><div class="igla disp" aria-hidden="true"><b>VaVaZu</b></div></div><a href="https://www.google.com/maps/search/?api=1&query=43.2722817,20.0036879" tabindex="-1" aria-hidden="true"></a></div>
+      <a class="btn red" href="https://www.google.com/maps/search/?api=1&query=43.2722817,20.0036879">Otvori na mapi</a></div>
+  </div></div>
+  <div class="s"><picture><source media="(max-width:860px)" srcset="img/sto-m.webp"><img loading="lazy" decoding="async" src="img/sto.webp" width="1700" height="1140" alt="Crvena kožna stolica i sto sa pločicama u kafiću VaVaZu"></picture></div>
+</section>
+
+<section id="solja">
+  <div class="t"><h2 data-r>Još jedna kafa?</h2><p data-f>Kod nas se pije Julius Meinl: espresso, macchiato i cappuccino.</p><p class="sit" data-f>Povuci šolju da je okreneš, dodirni je da se ponovo napuni.</p></div>
+  <canvas id="soljaP" role="img" aria-label="Crvena Julius Meinl šolja koja se puni kafom"></canvas>
+</section>
+
+<section id="tenda">
+  <h2 data-r>Šta ćeš danas?</h2>
+  <div data-f><a class="btn" href="#p-kafa">Kafa</a><a class="btn" href="#p-sok">Cijeđeno</a><a class="btn" href="#p-kolac">Kolači</a></div>
+</section>
+
+<section id="pice">
+  <div class="stage" aria-hidden="true"><img loading="lazy" decoding="async" src="img/kafa.webp" alt=""><img loading="lazy" decoding="async" src="img/sok.webp" alt=""><img loading="lazy" decoding="async" src="img/kolac.webp" alt=""></div>
+  <div id="grupe"></div>
+</section>
+</main>
+<footer id="kraj">
+  <div class="gore">
+    <div class="adr"><p class="disp">Muse Ćazima Ćatića 6, Sjenica</p><p>Svaki dan od 08:00 do 24:00.</p></div>
+    <div class="k"><a href="#ime">Ime</a><a href="#istorijat">Istorijat</a><a href="#stipendije">Stipendije</a><a href="#dolazak">Dolazak</a><a href="#pice">Piće</a></div>
+    <div class="k"><a href="/menu/">Otvori meni</a><a href="tel:+38120741222">020 741 222</a><a href="https://www.instagram.com/vavazu1981/">Instagram</a><a href="https://www.facebook.com/vavazu.clublounge">Facebook</a><a href="#vrh">Nazad na vrh</a></div>
+  </div>
+  <div class="big disp" aria-hidden="true"><span>Va</span><span>Va</span><span>Zu</span></div>
+  <div class="pot"><span>© 2026 VaVaZu. Sva prava zadržana.</span><span class="autor">Izradio Ahmet Nisic<a href="tel:+381600444111"><span>Kontakt za izradu sajta:</span> 060 0444 111</a></span></div>
+</footer>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/ponuda.js"></script>
+<script src="js/prevod.js"></script>
+<script src="js/rasvjeta.js"></script>
+<script src="js/solja.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

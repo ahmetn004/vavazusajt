@@ -1,0 +1,10 @@
+{
+  "name": "vavazu-sajt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prezentacioni sajt kafića VaVaZu iz Sjenice",
+  "scripts": {
+    "dev": "npx --yes http-server@14.1.1 sajt -a 127.0.0.1 -p 3000 -c-1",
+    "meni": "npm --prefix meni ci && npm --prefix meni run build -- --base=/menu/ --outDir=../sajt/menu --emptyOutDir"
+  }
+}

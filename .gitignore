@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+
+# QR meni ima svoj git repozitorij; na hosting ide izgradjeni sajt/menu
+/meni/
