@@ -141,7 +141,7 @@ citat();
  crtaj=(e,d,p)=>t.fromTo(e,{strokeDashoffset:1.05,autoAlpha:0},{strokeDashoffset:0,autoAlpha:1,duration:d},p);
  pisi('.ploha h3',.8);crtaj('.crta path',.35);
  $$('.ploha li').forEach(l=>{crtaj($('path',l),.22,'>.06');pisi($('span',l),.45,'>-.04')});
- pisi('.dno b',.6,'>.1');$$('.crtez path').forEach(e=>crtaj(e,.3,'>-.02'))}
+ pisi('.dno b',.6,'>.1');$$('.crtez path').forEach(e=>crtaj(e,.3,'>-.02'));t.timeScale(3)}
 
 /* naslovi i tekst */
 const naslov=e=>{if(e.tw){e.tw.scrollTrigger?.kill();e.tw.kill();e.textContent=t(e.bs)}
