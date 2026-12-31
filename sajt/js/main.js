@@ -62,6 +62,7 @@ b.onclick=()=>z(b.getAttribute('aria-expanded')!=='true');m.addEventListener('cl
 const load=$('#load'),mirno=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* prvi put kad se sekcija otvori, dan sam prođe od jutra do večeri */
 Solja($('#solja'),$('#soljaP'),mirno);
+Zrna($('#zrna'),$('#zrnaP'),mirno);
 if(mirno){svj.mir();sat.value=20.8;setDan()}
 else{const p=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;p.disconnect();const t0=performance.now()+350,T=5200;const k=n=>{if(dirao)return;const u=Math.min(1,Math.max(0,(n-t0)/T)),q=u<.5?2*u*u:1-(-2*u+2)**2/2;sat.value=8+12.8*q;setDan();if(u<1)requestAnimationFrame(k)};requestAnimationFrame(k)},{threshold:.55});p.observe($('#dan'))}
 if(!window.gsap||!window.ScrollTrigger||mirno){load.remove();$$('#pice .stage img').slice(1).forEach(i=>i.remove());if(innerWidth>860)$('#istorijat').style.overflowX='auto'}
@@ -166,9 +167,6 @@ $$('[data-r]').forEach(naslov);
 ponoviNaslove=()=>{$('h1').textContent=t($('h1').bs);split($('h1'));$$('[data-r]').forEach(naslov);citat();ScrollTrigger.sort();ScrollTrigger.refresh()};
 gsap.set('[data-f]',{autoAlpha:0,y:34});
 ScrollTrigger.batch('[data-f]',{start:'top 92%',onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,duration:.8,stagger:.07,ease:'power3.out',overwrite:true})});
-
-/* kraj */
-gsap.from('#kraj .big span',{yPercent:85,stagger:.12,ease:'none',scrollTrigger:{trigger:'#kraj',start:'top bottom',end:'bottom bottom',scrub:true}});
 
 /* navigacija mijenja boju i sklanja se pri skrolanju nadolje */
 const nav=$('#nav');
