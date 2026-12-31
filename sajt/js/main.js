@@ -9,13 +9,13 @@ let jezik='bs';try{const s=localStorage.getItem('vavazu-jezik');if(JEZICI.some(j
 const izabran=()=>JEZICI.find(j=>j.id===jezik),imaPrevod=x=>JEZICI.some(j=>j.r&&x in j.r);
 const t=x=>{const {r,din}=izabran();return r?r[x]??(din?x.replace(/^(\d+) din$/,'$1 '+din):x):x};
 const zastava=j=>`<svg viewBox="0 0 24 24" aria-hidden="true">${j.z}</svg>`;
-$('#jez').innerHTML='<button type="button" aria-expanded="false" aria-controls="jezici"></button><div id="jezici" role="group">'+JEZICI.map(j=>`<button type="button" lang="${j.id}" data-j="${j.id}">${zastava(j)}${j.ime}</button>`).join('')+'</div>';
+$('#jez').innerHTML='<button type="button" aria-expanded="false" aria-controls="jezici"></button><div id="jezici" role="group">'+JEZICI.map(j=>`<button type="button" lang="${j.lang||j.id}" data-j="${j.id}">${zastava(j)}${j.ime}</button>`).join('')+'</div>';
 const cvorovi=[],atributi=[];
 const NASLOVI='h1,[data-r],#q';   // ove dijeli animacija na riječi, pa se prevode posebno
 const popisi=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.data.trim()||n.parentElement.closest('script,style,#load,#pred,#stat,#satT,#jez,'+NASLOVI)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode()){const x=n.data.trim().replace(/\s+/g,' ');if(imaPrevod(x)||/^\d+ din$/.test(x))cvorovi.push([n,x])}
  $$('[alt],[aria-label]').forEach(e=>['alt','aria-label'].forEach(a=>{const x=e.getAttribute(a);if(x&&imaPrevod(x))atributi.push([e,a,x])}));
  $$(NASLOVI).forEach(e=>e.bs=e.textContent.trim())};
-const prevedi=()=>{document.documentElement.lang=jezik;cvorovi.forEach(([n,x])=>n.data=t(x));atributi.forEach(([e,a,x])=>e.setAttribute(a,t(x)));
+const prevedi=()=>{document.documentElement.lang=izabran().lang||jezik;cvorovi.forEach(([n,x])=>n.data=t(x));atributi.forEach(([e,a,x])=>e.setAttribute(a,t(x)));
  const j=izabran(),b=$('#jez>button');b.innerHTML=zastava(j)+'<b>'+j.id.toUpperCase()+'</b><svg class="str" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';b.setAttribute('aria-label',t('Jezik')+': '+j.ime);$('#jezici').setAttribute('aria-label',t('Jezik'));$$('#jezici button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.j===jezik))};
 popisi();prevedi();$$(NASLOVI).forEach(e=>e.textContent=t(e.bs));
 
@@ -52,7 +52,7 @@ const jezici=o=>$('#jez>button').setAttribute('aria-expanded',o);
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const s=$$('#jezici button'),i=s.indexOf(document.activeElement),d=e.key==='ArrowDown'?1:-1;s[i<0?(d>0?0:s.length-1):(i+d+s.length)%s.length].focus()}})}
 
 /* ---------- mapa: Google satelitski snimak se traži tek kad posjetilac dođe blizu ---------- */
-{const m=$('#mapa'),p=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;p.disconnect();const f=document.createElement('iframe');f.src='https://www.google.com/maps?ll=43.2722817,20.0036879&z=19&t=k&hl='+jezik+'&output=embed';f.title='Google Maps';f.tabIndex=-1;f.setAttribute('aria-hidden','true');m.append(f)},{rootMargin:'300px 0px'});p.observe(m)}
+{const m=$('#mapa'),p=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;p.disconnect();const f=document.createElement('iframe');f.src='https://www.google.com/maps?ll=43.2722817,20.0036879&z=19&t=k&hl='+(jezik==='sr'?'bs':jezik)+/* za srpski Google daje ćirilicu */'&output=embed';f.title='Google Maps';f.tabIndex=-1;f.setAttribute('aria-hidden','true');m.append(f)},{rootMargin:'300px 0px'});p.observe(m)}
 
 /* ---------- telefon: navigacija ---------- */
 {const b=$('#mbtn'),m=$('#mm'),n=$('#nav'),z=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('on',o);n.classList.toggle('otv',o);document.documentElement.style.overflow=o?'hidden':'';if(!o&&m.contains(document.activeElement))b.focus()};
@@ -148,6 +148,9 @@ mq.add('(max-width:860px)',()=>{const f=$('#citat .fix'),k=$('#citat .kadar'),NX
 citat();
 
 /* račun izlazi iz kase */
+/* broj stipendija: stupci rastu jedan za drugim */
+gsap.from('.rast i',{scaleY:0,duration:.9,stagger:.14,ease:'power3.out',scrollTrigger:{trigger:'.rast',start:'top 82%'}});
+gsap.from('.rast b',{autoAlpha:0,y:18,duration:.6,stagger:.14,ease:'power3.out',scrollTrigger:{trigger:'.rast',start:'top 82%'}});
 /* tabla: kreda ispisuje redove, pa nacrta šoljicu sa diplomskom kapom */
 {const t=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.tabla',start:'top 72%'}}),
  pisi=(e,d,p)=>t.fromTo(e,{clipPath:'inset(-10% 100% -10% 0%)'},{clipPath:'inset(-10% 0% -10% 0%)',duration:d},p),
