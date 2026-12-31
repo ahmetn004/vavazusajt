@@ -38,10 +38,16 @@ nav .logo{font-size:30px;text-decoration:none;margin-right:auto}
 nav a:not(.btn):not(.logo){font-weight:600;font-size:16px;text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 80%/0 2px no-repeat;transition:background-size .35s var(--ease)}
 nav a:not(.btn):not(.logo):hover{background-size:100% 2px}
 nav .btn{min-height:44px;padding:0 20px;font-size:16px}nav.dark .btn{background:var(--kafa);color:var(--krem)}
-/* izbor jezika: vide se oba, aktivni je podvučen */
-#jez{display:flex;align-items:center;gap:10px;height:44px;border:0;padding:0 4px;background:none;color:inherit;font:700 16px/1 Manrope,system-ui,sans-serif;cursor:pointer}
-#jez span{padding:7px 0;opacity:.72;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease),opacity .3s}
-html[lang=bs] #jez .bs,html[lang=en] #jez .en{opacity:1;background-size:100% 2px}@media(hover:hover){#jez:hover span{opacity:1}}
+/* izbor jezika: zastavica i oznaka, ispod se otvara popis */
+#jez{position:relative;flex:none}#jez button{display:flex;align-items:center;border:0;font:700 15px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+#jez>button{gap:8px;height:44px;padding:0 12px 0 9px;border-radius:22px;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 38%,transparent);transition:box-shadow .3s}
+#jez>button[aria-expanded=true]{box-shadow:inset 0 0 0 1.5px currentColor}@media(hover:hover){#jez>button:hover{box-shadow:inset 0 0 0 1.5px currentColor}}
+#jez svg{flex:none;width:24px;height:24px;border-radius:50%}
+#jez .str{width:13px;height:13px;border-radius:0;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}#jez [aria-expanded=true] .str{transform:rotate(180deg)}
+#jezici{position:absolute;right:0;top:calc(100% + 8px);width:184px;max-height:calc(100vh - 90px);overflow:auto;padding:5px;border-radius:18px;background:var(--kafa);color:var(--krem);box-shadow:0 18px 40px -12px rgba(20,8,3,.7);display:grid;gap:2px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .35s var(--ease),visibility 0s .2s}
+[aria-expanded=true]+#jezici{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .35s var(--ease)}
+#jezici button{gap:12px;width:100%;min-height:46px;padding:0 12px;border-radius:13px;background:none;color:inherit;font-weight:600;font-size:16px;text-align:left}#jezici button:focus-visible{outline-offset:-3px}
+@media(hover:hover){#jezici button:hover{background:rgba(255,243,226,.12)}}#jezici button[aria-pressed=true]{background:var(--svjetlo);color:var(--kafa);font-weight:700}
 nav .lijevo,nav .desno{display:flex;align-items:center}nav .lijevo a,nav .logo,nav .btn{white-space:nowrap;flex:none}
 @media(min-width:861px){nav{display:grid;grid-template-columns:1fr auto 1fr;padding-block:20px}nav .lijevo{grid-area:1/1;gap:clamp(14px,2vw,32px)}nav .logo{grid-area:1/2;margin:0;font-size:40px;line-height:1}nav .desno{grid-area:1/3;justify-self:end;gap:clamp(14px,2vw,30px)}}
 @media(min-width:861px) and (max-width:1100px){nav .lijevo{gap:11px}nav .lijevo a:not(.btn):not(.logo){font-size:15px}nav .logo{font-size:34px}}
@@ -57,10 +63,12 @@ nav .lijevo,nav .desno{display:flex;align-items:center}nav .lijevo a,nav .logo,n
 #mm .b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:24px}#mm .b .btn{justify-content:center;padding-inline:8px}#mm .b .red{grid-column:1/-1}#mm .b p{grid-column:1/-1;font-size:15px;line-height:1.3}#mm .b .btn+p{margin-top:8px}#mm .b p+p{margin-top:-6px}
 #mm>*{opacity:0;transform:translateY(18px);transition:opacity .25s,transform .25s}#mm.on>*{opacity:1;transform:none;transition:opacity .45s,transform .55s var(--ease);transition-delay:calc(.1s + var(--i,0)*.045s)}
 #mm>:nth-child(2){--i:1}#mm>:nth-child(3){--i:2}#mm>:nth-child(4){--i:3}#mm>:nth-child(5){--i:4}#mm>:nth-child(6){--i:5}
-@media(max-width:860px){nav{padding-block:10px;gap:8px}nav .lijevo{display:none}nav .desno{gap:8px}#jez{gap:7px;font-size:15px}nav .btn{padding:0 16px;font-size:15px;white-space:nowrap}nav .logo{font-size:28px}nav a:not(.btn):not(.logo){display:none}#mbtn{display:block;flex:none}
+@media(max-width:860px){nav{padding-block:10px;gap:8px}nav .lijevo{display:none}nav .desno{gap:8px}#jez>button{gap:6px;height:40px;padding:0 10px 0 7px;font-size:14px}#jez>button svg:not(.str){width:22px;height:22px}nav .btn{padding:0 16px;font-size:15px;white-space:nowrap}nav .logo{font-size:28px}nav a:not(.btn):not(.logo){display:none}#mbtn{display:block;flex:none}
 nav.otv{color:var(--kafa)!important;background:none!important;transform:none!important}nav.otv .btn{display:none}nav.otv .logo{color:var(--crvena)}}
-@media(max-width:350px){nav{gap:4px}nav .logo{font-size:23px}nav .btn{padding:0 11px;font-size:13.5px}nav .desno{gap:6px}#jez{gap:5px;font-size:14px}}
-@media(max-width:380px){nav .desno .btn{padding:0 12px;font-size:14px}}
+@media(max-width:350px){nav{gap:4px}nav .logo{font-size:23px}nav .desno{gap:6px}}
+@media(max-width:380px){nav .desno .btn{padding:0 12px;font-size:14px}#jez>button b{display:none}}
+@media(max-width:350px){nav .desno .btn{padding:0 10px;font-size:13px}}
+@media(max-width:860px){nav:not(.otv) #jezici{right:auto;left:0}}
 
 #vrh{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
 #vrh .pic{position:absolute;inset:0}#vrh .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}#vrh picture{display:block;height:100%}

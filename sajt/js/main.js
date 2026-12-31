@@ -4,15 +4,19 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 /* ---------- ponuda (cijene sa va-va-zu-menu.vercel.app) ---------- */
 $('#grupe').innerHTML=GRUPE.map(g=>`<article id="p-${g.img}"><img src="img/${g.img}-m.webp" alt="${g.alt}" width="1000" height="1000" loading="lazy" decoding="async"><h2 data-r>${g.t}</h2><ul>${g.s.map(([n,c,o])=>`<li data-f><b><i>${n}</i>${o?`<small>${o}</small>`:''}</b><span>${c} din</span></li>`).join('')}</ul>${g.btn?'<a class="btn" href="/menu/" data-f>Pogledaj cijeli meni</a>':''}</article>`).join('');
 
-/* ---------- jezik: bosanski je u HTML-u, engleski u rječniku ---------- */
-let jezik='bs';try{if(localStorage.getItem('vavazu-jezik')==='en')jezik='en'}catch{}
-const t=x=>jezik==='en'?EN[x]??x.replace(/^(\d+) din$/,'$1 RSD'):x;
+/* ---------- jezik: bosanski je u HTML-u, ostali su u prevod.js ---------- */
+let jezik='bs';try{const s=localStorage.getItem('vavazu-jezik');if(JEZICI.some(j=>j.id===s))jezik=s}catch{}
+const izabran=()=>JEZICI.find(j=>j.id===jezik),imaPrevod=x=>JEZICI.some(j=>j.r&&x in j.r);
+const t=x=>{const {r,din}=izabran();return r?r[x]??(din?x.replace(/^(\d+) din$/,'$1 '+din):x):x};
+const zastava=j=>`<svg viewBox="0 0 24 24" aria-hidden="true">${j.z}</svg>`;
+$('#jez').innerHTML='<button type="button" aria-expanded="false" aria-controls="jezici"></button><div id="jezici" role="group">'+JEZICI.map(j=>`<button type="button" lang="${j.id}" data-j="${j.id}">${zastava(j)}${j.ime}</button>`).join('')+'</div>';
 const cvorovi=[],atributi=[];
 const NASLOVI='h1,[data-r],#q';   // ove dijeli animacija na riječi, pa se prevode posebno
-const popisi=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.data.trim()||n.parentElement.closest('script,style,#load,#pred,#stat,#satT,#jez,'+NASLOVI)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode()){const x=n.data.trim().replace(/\s+/g,' ');if(x in EN||/^\d+ din$/.test(x))cvorovi.push([n,x])}
- $$('[alt],[aria-label]').forEach(e=>['alt','aria-label'].forEach(a=>{const x=e.getAttribute(a);if(x&&x in EN)atributi.push([e,a,x])}));
+const popisi=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.data.trim()||n.parentElement.closest('script,style,#load,#pred,#stat,#satT,#jez,'+NASLOVI)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode()){const x=n.data.trim().replace(/\s+/g,' ');if(imaPrevod(x)||/^\d+ din$/.test(x))cvorovi.push([n,x])}
+ $$('[alt],[aria-label]').forEach(e=>['alt','aria-label'].forEach(a=>{const x=e.getAttribute(a);if(x&&imaPrevod(x))atributi.push([e,a,x])}));
  $$(NASLOVI).forEach(e=>e.bs=e.textContent.trim())};
-const prevedi=()=>{document.documentElement.lang=jezik;cvorovi.forEach(([n,x])=>n.data=t(x));atributi.forEach(([e,a,x])=>e.setAttribute(a,t(x)));const b=$('#jez');b.setAttribute('aria-label',jezik==='en'?'Prebaci na bosanski':'Switch to English');b.lang=jezik==='en'?'bs':'en'};
+const prevedi=()=>{document.documentElement.lang=jezik;cvorovi.forEach(([n,x])=>n.data=t(x));atributi.forEach(([e,a,x])=>e.setAttribute(a,t(x)));
+ const j=izabran(),b=$('#jez>button');b.innerHTML=zastava(j)+'<b>'+j.id.toUpperCase()+'</b><svg class="str" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';b.setAttribute('aria-label',t('Jezik')+': '+j.ime);$('#jezici').setAttribute('aria-label',t('Jezik'));$$('#jezici button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.j===jezik))};
 popisi();prevedi();$$(NASLOVI).forEach(e=>e.textContent=t(e.bs));
 
 /* ---------- vrijeme u Sjenici ---------- */
@@ -35,8 +39,17 @@ sat.addEventListener('input',()=>{dirao=true;svj.rucno.fill(null);setDan()});
 setDan();
 /* promjena jezika bez ponovnog učitavanja; ponoviNaslove se zamijeni kad animacije krenu */
 let ponoviNaslove=()=>$$(NASLOVI).forEach(e=>e.textContent=t(e.bs));
-$('#jez').onclick=()=>{jezik=jezik==='en'?'bs':'en';try{localStorage.setItem('vavazu-jezik',jezik)}catch{}
+const promijeni=j=>{if(j===jezik)return;jezik=j;try{localStorage.setItem('vavazu-jezik',jezik)}catch{}
  prevedi();status();pice='';setDan();ponoviNaslove()};
+const jezici=o=>$('#jez>button').setAttribute('aria-expanded',o);
+{const k=$('#jez'),b=$('#jez>button'),otvoren=()=>b.getAttribute('aria-expanded')==='true';
+ b.onclick=()=>jezici(!otvoren());
+ $('#jezici').onclick=e=>{const x=e.target.closest('button');if(!x)return;jezici(false);b.focus({preventScroll:true});promijeni(x.dataset.j)};
+ document.addEventListener('pointerdown',e=>{if(!k.contains(e.target))jezici(false)});
+ k.addEventListener('focusout',e=>{if(e.relatedTarget&&!k.contains(e.relatedTarget))jezici(false)});
+ document.addEventListener('keydown',e=>{if(!otvoren())return;
+  if(e.key==='Escape'){e.stopPropagation();jezici(false);b.focus({preventScroll:true})}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const s=$$('#jezici button'),i=s.indexOf(document.activeElement),d=e.key==='ArrowDown'?1:-1;s[i<0?(d>0?0:s.length-1):(i+d+s.length)%s.length].focus()}})}
 
 /* ---------- mapa: Google satelitski snimak se traži tek kad posjetilac dođe blizu ---------- */
 {const m=$('#mapa'),p=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;p.disconnect();const f=document.createElement('iframe');f.src='https://www.google.com/maps?ll=43.2722817,20.0036879&z=19&t=k&hl='+jezik+'&output=embed';f.title='Google Maps';f.tabIndex=-1;f.setAttribute('aria-hidden','true');m.append(f)},{rootMargin:'300px 0px'});p.observe(m)}
@@ -157,7 +170,7 @@ gsap.from('#kraj .big span',{yPercent:85,stagger:.12,ease:'none',scrollTrigger:{
 /* navigacija mijenja boju i sklanja se pri skrolanju nadolje */
 const nav=$('#nav');
 $$('[data-nav=dark]').forEach(s=>ScrollTrigger.create({trigger:s.id==='istorijat'?(s.closest('.pin-spacer')||s):s,start:'top 40px',end:'bottom 40px',toggleClass:{targets:nav,className:'dark'}}));
-ScrollTrigger.create({start:0,end:'max',onUpdate:s=>nav.classList.toggle('up',s.direction>0&&s.scroll()>300)});
+ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{if(nav.classList.toggle('up',s.direction>0&&s.scroll()>300))jezici(false)}});
 nav.addEventListener('focusin',()=>nav.classList.remove('up'));
 document.fonts?.ready.then(()=>ScrollTrigger.refresh());
 }

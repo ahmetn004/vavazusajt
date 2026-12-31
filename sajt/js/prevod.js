@@ -1,5 +1,6 @@
 /* bosanski tekst sa stranice : engleski prevod. Lijeva strana mora biti ista kao u index.html ili ponuda.js */
 const EN={
+"Jezik": "Language",
 "Ime": "The name",
 "Istorijat": "History",
 "Stipendije": "Scholarships",
@@ -108,3 +109,10 @@ const EN={
 "Cijeđena narandža i limunada": "Fresh orange juice and lemonade",
 "Kolači i sladoledni kup": "Cakes and an ice cream sundae"
 };
+
+/* jezici u meniju na vrhu, ovim redom. Novi jezik: napravi rječnik kao EN i dodaj red ovdje.
+   id je oznaka jezika, r rječnik, din valuta uz cijene, z zastavica (SVG 24x24) */
+const JEZICI=[
+{id:"bs",ime:"Bosanski",z:'<path fill="#002395" d="M0 0h24v24H0z"/><path fill="#fecb00" d="M7 0h14v14z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 4.5" d="M4.5 .5 23 19"/>'},
+{id:"en",ime:"English",r:EN,din:"RSD",z:'<path fill="#012169" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0 0 24"/><path stroke="#c8102e" stroke-width="2" d="M0 0l24 24M24 0 0 24"/><path stroke="#fff" stroke-width="8" d="M12 0v24M0 12h24"/><path stroke="#c8102e" stroke-width="4.5" d="M12 0v24M0 12h24"/>'}
+];
